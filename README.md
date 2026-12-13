@@ -8,7 +8,7 @@ yang sudah didesain, memeriksa hasilnya secara visual, dan (opsional) mengekspor
 Satu skill, jalan di banyak agent: **Claude Code, Codex, Antigravity, Gemini CLI**,
 dan agent lain yang mendukung standar Agent Skills (`SKILL.md`).
 
-> **PPT-Maker adalah milik [isneverdead](https://github.com/isneverdead).**
+> **PPT-Maker adalah milik [Fariz Akbar Shalahhuddin](https://farizakbar.com)** ([@isneverdead](https://github.com/isneverdead)).
 > Gratis dipakai siapa saja. Kalau Anda memakainya, **tolong beri ⭐ star ke
 > [repo ini](https://github.com/isneverdead/PPT-Maker)** — itu bentuk terima kasih yang
 > paling membantu. **Dilarang memperjualbelikan** PPT-Maker (atau versi ubahannya) tanpa
@@ -101,7 +101,7 @@ Tema kustom tanpa mengubah repo: taruh file JSON di `~/.ppt-maker/themes/`
 
 ## Lisensi
 
-Hak cipta © 2026 [isneverdead](https://github.com/isneverdead). Lisensi: **PPT-Maker License
+Hak cipta © 2026 [Fariz Akbar Shalahhuddin](https://farizakbar.com) ([@isneverdead](https://github.com/isneverdead)). Lisensi: **PPT-Maker License
 (Free Use, No Sale)** — lihat [LICENSE](LICENSE).
 
 - ✅ Boleh dipakai gratis (pribadi, sekolah, kantor), diubah, dan dibagikan gratis, asalkan nama
@@ -111,3 +111,7 @@ Hak cipta © 2026 [isneverdead](https://github.com/isneverdead). Lisensi: **PPT-
 - Presentasi yang Anda buat dengan PPT-Maker sepenuhnya milik Anda.
 
 Kalau bermanfaat, **beri ⭐ star ke repo ini** ya. Terima kasih!
+
+## Pembuat
+
+Dibuat dan dirawat oleh **Fariz Akbar Shalahhuddin**. Kenali saya lebih jauh di **[farizakbar.com](https://farizakbar.com)**.
