@@ -1,72 +1,66 @@
 {
-  "corporate-blue": {
-    "mood": "Clean, trustworthy, business reports and proposals",
-    "colors": {"bg": "FFFFFF", "surface": "F1F5F9", "text": "0F172A", "muted": "64748B",
-               "primary": "1D4ED8", "accent": "0EA5E9", "accent2": "F59E0B",
-               "hero_bg": "1E3A8A", "hero_text": "FFFFFF"},
-    "fonts": {"heading": "Calibri", "body": "Calibri"}
+  "modern": {
+    "label": "Modern",
+    "mood": "Bersih dan percaya diri. Laporan, proposal, presentasi kantor sehari-hari.",
+    "colors": {"bg": "FFFFFF", "surface": "F2F5FA", "text": "0F172A", "muted": "5B6578", "line": "E1E6EF",
+               "primary": "2457D6", "accent": "F0A020", "hero_bg": "0B1E45", "hero_text": "FFFFFF"},
+    "fonts": {"heading": "Aptos", "body": "Aptos"},
+    "look": {"cover": "full", "card": "fill", "radius": 0.14, "marker": "dot", "title_pt": 30}
   },
-  "midnight": {
-    "mood": "Dark, modern, tech talks and product launches",
-    "colors": {"bg": "0B1020", "surface": "161D33", "text": "E5E7EB", "muted": "94A3B8",
-               "primary": "818CF8", "accent": "22D3EE", "accent2": "F472B6",
-               "hero_bg": "05070F", "hero_text": "FFFFFF"},
-    "fonts": {"heading": "Segoe UI Semibold", "body": "Segoe UI"}
+  "akademik": {
+    "label": "Akademik",
+    "mood": "Serius dan mudah dibaca. Sidang skripsi, tesis, seminar, kuliah.",
+    "colors": {"bg": "FFFFFF", "surface": "F7F2EF", "text": "211B18", "muted": "6E6560", "line": "E8DFDA",
+               "primary": "7A1F2B", "accent": "B68A2E", "hero_bg": "5C1620", "hero_text": "FFFFFF"},
+    "fonts": {"heading": "Georgia", "body": "Aptos"},
+    "look": {"cover": "band", "card": "bar", "radius": 0.04, "marker": "square", "title_pt": 30}
   },
-  "minimal-mono": {
-    "mood": "Minimal black and white, design and architecture",
-    "colors": {"bg": "FFFFFF", "surface": "F4F4F5", "text": "18181B", "muted": "71717A",
-               "primary": "18181B", "accent": "52525B", "accent2": "A1A1AA",
-               "hero_bg": "18181B", "hero_text": "FAFAFA"},
-    "fonts": {"heading": "Arial", "body": "Arial"}
+  "korporat": {
+    "label": "Korporat",
+    "mood": "Formal dan tegas. Rapat direksi, laporan tahunan, tender, perbankan.",
+    "colors": {"bg": "FFFFFF", "surface": "EEF4F5", "text": "0F2A33", "muted": "56686E", "line": "DCE6E8",
+               "primary": "0E5E6F", "accent": "E07A3F", "hero_bg": "0A3843", "hero_text": "FFFFFF"},
+    "fonts": {"heading": "Franklin Gothic Demi", "body": "Franklin Gothic Book"},
+    "look": {"cover": "band", "card": "outline", "radius": 0.06, "marker": "square", "title_pt": 30}
   },
-  "warm-sunset": {
-    "mood": "Warm and friendly, marketing, community, food",
-    "colors": {"bg": "FFFBF5", "surface": "FDEBDD", "text": "3B1F12", "muted": "8A6A5A",
-               "primary": "EA580C", "accent": "DC2626", "accent2": "CA8A04",
-               "hero_bg": "C2410C", "hero_text": "FFFFFF"},
-    "fonts": {"heading": "Georgia", "body": "Verdana"}
+  "minimal": {
+    "label": "Minimal",
+    "mood": "Hitam putih dengan satu aksen merah. Desain, arsitektur, ide besar.",
+    "colors": {"bg": "FFFFFF", "surface": "F4F4F5", "text": "111111", "muted": "6B6B6B", "line": "E4E4E7",
+               "primary": "111111", "accent": "E4322B", "hero_bg": "111111", "hero_text": "FFFFFF"},
+    "fonts": {"heading": "Aptos", "body": "Aptos"},
+    "look": {"cover": "paper", "card": "outline", "radius": 0.0, "marker": "dash", "title_pt": 32}
   },
-  "forest": {
-    "mood": "Natural, calm, sustainability, health, agriculture",
-    "colors": {"bg": "F7FAF5", "surface": "E3EEDD", "text": "14281D", "muted": "5B7363",
-               "primary": "2F6B3F", "accent": "84A98C", "accent2": "C9A227",
-               "hero_bg": "1F4A2C", "hero_text": "FFFFFF"},
-    "fonts": {"heading": "Georgia", "body": "Calibri"}
+  "editorial": {
+    "label": "Editorial",
+    "mood": "Hangat seperti majalah. Cerita, budaya, kuliner, komunitas.",
+    "colors": {"bg": "F7F3EC", "surface": "EEE6D8", "text": "23201C", "muted": "6F675C", "line": "E2D8C7",
+               "primary": "A2462A", "accent": "2F4B3A", "hero_bg": "23201C", "hero_text": "F7F3EC"},
+    "fonts": {"heading": "Georgia", "body": "Aptos"},
+    "look": {"cover": "paper", "card": "fill", "radius": 0.06, "marker": "dash", "title_pt": 32}
   },
-  "pastel-soft": {
-    "mood": "Soft and playful, education, kids, lifestyle",
-    "colors": {"bg": "FFFDFB", "surface": "F3EEFF", "text": "2E2A47", "muted": "7A7591",
-               "primary": "8B5CF6", "accent": "F472B6", "accent2": "34D399",
-               "hero_bg": "A78BFA", "hero_text": "FFFFFF"},
-    "fonts": {"heading": "Trebuchet MS", "body": "Trebuchet MS"}
+  "gelap": {
+    "label": "Gelap",
+    "mood": "Gelap dan elegan. Peluncuran produk, teknologi, acara malam.",
+    "colors": {"bg": "0E1117", "surface": "181D27", "text": "ECEFF4", "muted": "9AA3B2", "line": "2A3140",
+               "primary": "6EA8FE", "accent": "F2C14E", "hero_bg": "080A0F", "hero_text": "FFFFFF"},
+    "fonts": {"heading": "Aptos", "body": "Aptos"},
+    "look": {"cover": "full", "card": "fill", "radius": 0.14, "marker": "dot", "title_pt": 30}
   },
-  "bold-startup": {
-    "mood": "High energy, pitch decks, startups",
-    "colors": {"bg": "FFFFFF", "surface": "FFF4E6", "text": "111111", "muted": "666666",
-               "primary": "FF4D2E", "accent": "111111", "accent2": "FFC233",
-               "hero_bg": "111111", "hero_text": "FFFFFF"},
-    "fonts": {"heading": "Arial Black", "body": "Arial"}
+  "alam": {
+    "label": "Alam",
+    "mood": "Tenang dan alami. Lingkungan, kesehatan, pertanian, sosial.",
+    "colors": {"bg": "FAFAF6", "surface": "EDF2EA", "text": "1E2A22", "muted": "607066", "line": "DFE6DA",
+               "primary": "2F6B4F", "accent": "C9962E", "hero_bg": "1F4A37", "hero_text": "FFFFFF"},
+    "fonts": {"heading": "Century Gothic", "body": "Aptos"},
+    "look": {"cover": "band", "card": "fill", "radius": 0.16, "marker": "dot", "title_pt": 28}
   },
-  "academic": {
-    "mood": "Serious and readable, thesis, research, lectures",
-    "colors": {"bg": "FFFFFF", "surface": "F3F4F6", "text": "1F2937", "muted": "6B7280",
-               "primary": "7F1D1D", "accent": "1E3A8A", "accent2": "B45309",
-               "hero_bg": "7F1D1D", "hero_text": "FFFFFF"},
-    "fonts": {"heading": "Cambria", "body": "Calibri"}
-  },
-  "elegant-gold": {
-    "mood": "Premium and elegant, luxury, events, finance",
-    "colors": {"bg": "111111", "surface": "1C1C1C", "text": "F5F0E6", "muted": "A39E93",
-               "primary": "D4AF37", "accent": "E8D8A8", "accent2": "8C7A4B",
-               "hero_bg": "000000", "hero_text": "D4AF37"},
-    "fonts": {"heading": "Georgia", "body": "Calibri"}
-  },
-  "tech-neon": {
-    "mood": "Futuristic, AI, gaming, developer topics",
-    "colors": {"bg": "0A0A0F", "surface": "15151F", "text": "EDEDED", "muted": "8B8B9A",
-               "primary": "39FF88", "accent": "00E5FF", "accent2": "FF3DCB",
-               "hero_bg": "000000", "hero_text": "39FF88"},
-    "fonts": {"heading": "Consolas", "body": "Segoe UI"}
+  "ceria": {
+    "label": "Ceria",
+    "mood": "Ramah dan penuh warna. Sekolah, pelatihan, anak muda, komunitas.",
+    "colors": {"bg": "FFFDF8", "surface": "F3EEFF", "text": "1F1937", "muted": "665F82", "line": "E7E0F5",
+               "primary": "6A3FD9", "accent": "FF8A3D", "hero_bg": "2A1B5E", "hero_text": "FFFFFF"},
+    "fonts": {"heading": "Century Gothic", "body": "Aptos"},
+    "look": {"cover": "full", "card": "fill", "radius": 0.22, "marker": "dot", "title_pt": 28}
   }
 }

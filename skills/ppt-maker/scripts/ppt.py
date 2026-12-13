@@ -63,7 +63,10 @@ def main():
     s.add_argument("inputs", nargs="+")
     s.add_argument("-o", "--out", default="ppt_work/extracted")
 
-    sub.add_parser("themes", help="list theme presets")
+    sub.add_parser("themes", help="list the ready-made designs (alias: designs)")
+    sub.add_parser("designs", help="list the ready-made designs")
+    s = sub.add_parser("gallery", help="render preview images of every design (needs LibreOffice)")
+    s.add_argument("-o", "--out", default="design-gallery")
     s = sub.add_parser("inspect-template", help="show layouts, colors and fonts of a .pptx/.potx")
     s.add_argument("template")
 
@@ -124,7 +127,10 @@ def main():
     if a.cmd == "extract":
         from pptmaker.extract import extract
         return extract(a.inputs, a.out)
-    if a.cmd == "themes":
+    if a.cmd == "gallery":
+        from pptmaker.gallery import gallery
+        return gallery(a.out)
+    if a.cmd in ("themes", "designs"):
         from pptmaker.themes import print_themes
         print_themes()
         return 0

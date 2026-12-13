@@ -12,6 +12,12 @@ PRESETS = SKILL_DIR / "assets" / "themes.json"
 HOME = Path(os.environ.get("PPT_MAKER_HOME", Path.home() / ".ppt-maker"))
 USER_THEMES = HOME / "themes"          # survives updates
 
+# names used before 1.2 still work
+ALIASES = {"corporate-blue": "modern", "midnight": "gelap", "minimal-mono": "minimal", "warm-sunset": "editorial",
+           "forest": "alam", "pastel-soft": "ceria", "bold-startup": "modern", "academic": "akademik",
+           "elegant-gold": "gelap", "tech-neon": "gelap"}
+DEFAULT = "modern"
+
 REQUIRED = ["bg", "surface", "text", "muted", "primary", "accent", "accent2", "hero_bg", "hero_text"]
 
 
@@ -37,28 +43,34 @@ def _complete(t):
     c.setdefault("surface", "F3F4F6")
     c.setdefault("hero_bg", c["primary"])
     c.setdefault("hero_text", "FFFFFF")
+    c.setdefault("line", c["surface"])
     c = {k: str(v).lstrip("#").upper() for k, v in c.items()}
     f = dict(t.get("fonts", {}))
     f.setdefault("heading", "Calibri")
     f.setdefault("body", f["heading"])
-    return {"colors": c, "fonts": f, "mood": t.get("mood", "")}
+    return {"colors": c, "fonts": f, "mood": t.get("mood", ""), "label": t.get("label", ""),
+            "look": dict(t.get("look") or {})}
 
 
 def load_theme(theme):
     """theme: preset name, or a dict (optionally with "base": preset name)."""
     themes = all_themes()
     if isinstance(theme, str):
+        theme = theme if theme in themes else ALIASES.get(theme, theme)
         if theme not in themes:
             raise SystemExit(f"ERROR unknown theme '{theme}'. Available: {', '.join(themes)}")
         return _complete(themes[theme])
     if isinstance(theme, dict):
-        base = themes.get(theme.get("base", "corporate-blue"), {})
+        bname = theme.get("base", DEFAULT)
+        base = themes.get(ALIASES.get(bname, bname), themes[DEFAULT])
         merged = {
             "colors": {**base.get("colors", {}), **theme.get("colors", {})},
             "fonts": {**base.get("fonts", {}), **theme.get("fonts", {})},
+            "look": {**base.get("look", {}), **theme.get("look", {})},
+            "label": theme.get("label", base.get("label", "")),
         }
         return _complete(merged)
-    return _complete(themes["corporate-blue"])
+    return _complete(themes[DEFAULT])
 
 
 NS = {"a": "http://schemas.openxmlformats.org/drawingml/2006/main"}
@@ -114,13 +126,16 @@ def theme_from_template(prs, override=None):
 
 
 def print_themes():
-    for name, t in all_themes().items():
-        c = t.get("colors", {})
-        print(f"{name:16} {t.get('mood', '')}")
-        print(f"{'':16} primary #{c.get('primary')} · accent #{c.get('accent')} · bg #{c.get('bg')} · "
-              f"fonts {t.get('fonts', {}).get('heading')}/{t.get('fonts', {}).get('body')}")
-    print(f"\nCustom themes: put a JSON file in {USER_THEMES} (same shape as assets/themes.json), "
-          "or pass a theme object in the spec.")
+    print("Ready-made designs (pick one by number or name; preview: assets/designs/gallery.jpg,")
+    print("online: https://ppt.stepphanie.com/designs)\n")
+    for k, (name, t) in enumerate(all_themes().items(), 1):
+        f = t.get("fonts", {})
+        print(f"{k}. {t.get('label', name):10} theme: \"{name}\"")
+        print(f"   {t.get('mood', '')}")
+        print(f"   fonts {f.get('heading')} / {f.get('body')} · primary #{t.get('colors', {}).get('primary')}")
+    print(f"\nOld names still work: {', '.join(sorted(ALIASES))}.")
+    print(f"Custom designs: a JSON file in {USER_THEMES} (same shape as assets/themes.json), or a theme")
+    print('object in the spec: {"base": "modern", "colors": {"primary": "0B6E4F"}}.')
 
 
 def inspect_template(path):

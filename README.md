@@ -51,9 +51,10 @@ Setelah instal, buka chat baru di agent Anda:
 Agent akan bertanya singkat (tujuan, audiens, tema, template, jumlah slide, bahasa,
 speaker notes), menunjukkan outline, lalu membuat file `.pptx`.
 
-**Tema bawaan:** corporate-blue, midnight, minimal-mono, warm-sunset, forest,
-pastel-soft, bold-startup, academic, elegant-gold, tech-neon — atau warna brand sendiri,
-atau template `.pptx/.potx` milik Anda — **atau cukup gambar contoh slide**: header,
+**Delapan desain siap pakai:** Modern, Akademik, Korporat, Minimal, Editorial, Gelap, Alam, Ceria.
+Lihat dan pilih di **https://ppt.stepphanie.com/designs**, lalu cukup bilang "pakai desain 2".
+Penataan, ukuran huruf, dan warna diatur otomatis sehingga hasilnya rapi apa pun isinya.
+Bisa juga warna brand sendiri di atas desain mana pun, atau template `.pptx/.potx` milik Anda — **atau cukup gambar contoh slide**: header,
 footer, border, garis, logo, latar dan font diukur dari gambar lalu dipasang di slide master,
 sehingga seragam di semua slide (dicek per piksel terhadap gambar aslinya).
 
@@ -75,7 +76,7 @@ Paksa update: `~/.ppt-maker/skills/ppt-maker/scripts/ppt update --force`
 ## Untuk maintainer: merilis update
 
 ```bash
-tools/release.sh 1.1.0 "Tambah tema ocean, perbaiki layout timeline"
+tools/release.sh 1.3.0 "Tambah desain ocean, perbaiki layout timeline"
 ```
 
 Script itu menaikkan `skills/ppt-maker/VERSION` dan versi plugin, menambah entri
@@ -90,7 +91,8 @@ INSTALL.md                                instruksi instal untuk agent
 skills/ppt-maker/
   SKILL.md                                alur kerja yang dibaca agent
   references/                             interview, storytelling, format spec.json
-  assets/themes.json                      preset tema
+  assets/themes.json                      delapan desain siap pakai
+  assets/designs/                         gambar galeri desain (ppt gallery)
   scripts/ppt, ppt.ps1                    launcher (membuat venv sendiri)
   scripts/pptmaker/                       extract, build, render, update
 examples/demo/spec.json                   contoh semua layout

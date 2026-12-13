@@ -3,16 +3,22 @@
 ```json
 {
   "meta": {"title": "…", "author": "…", "footer": "Company · Confidential", "slide_numbers": true},
-  "theme": "corporate-blue",
+  "theme": "modern",
   "template": null,
   "slides": [ { "layout": "title", … }, … ]
 }
 ```
 
-- **theme**: a preset name (`ppt themes`), or an object that overrides a preset:
-  `{"base": "midnight", "colors": {"primary": "E11D48"}, "fonts": {"heading": "Georgia"}}`.
-  Color keys: `bg, surface, text, muted, primary, accent, accent2, hero_bg, hero_text` (hex, no `#` needed).
+- **theme**: one of the ready-made designs (`ppt designs`): `modern`, `akademik`, `korporat`, `minimal`,
+  `editorial`, `gelap`, `alam`, `ceria` (old names such as `corporate-blue` or `academic` still work).
+  Or an object on top of a design:
+  `{"base": "gelap", "colors": {"primary": "E11D48"}, "fonts": {"heading": "Georgia"}}`.
+  Color keys: `bg, surface, text, muted, line, primary, accent, hero_bg, hero_text` (hex, no `#` needed).
   For brand colors, set at least `primary` (and `hero_bg` for title/section/closing backgrounds).
+  The design does all placement: titles sit at one fixed place, text is measured with the real font
+  and sized to fit (body ≥ 14 pt), short content is enlarged and centred, boxes in a row share one
+  height. Optional per slide: `"kicker": "small label above the title"`; on `chart` with bullets,
+  `"side_title"` (default "Poin penting"); on `cards`, `"icon"` per item (a short label such as "X1").
 - **template**: path to the user's `.pptx`/`.potx`. Its slide size, layouts, colors and fonts are
   used; `theme` colors given as an object still override. Its existing slides are removed unless
   `"keep_template_slides": true`.

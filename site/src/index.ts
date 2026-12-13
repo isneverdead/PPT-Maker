@@ -1,6 +1,7 @@
 // ppt.stepphanie.com: install endpoint for the ppt-maker skill.
 // Files are served live from the GitHub repo, so a push to main is all a release needs.
 
+import { designsPage, type DesignInfo } from "./designs";
 import { landing } from "./landing";
 
 const REPO = "isneverdead/PPT-Maker";
@@ -42,6 +43,28 @@ async function cachedText(url: string, ttl: number, init: RequestInit = {}): Pro
   }
 }
 
+async function designs(): Promise<Response> {
+  const raw = await cachedText(`https://raw.githubusercontent.com/${REPO}/${BRANCH}/skills/ppt-maker/assets/themes.json`, 300);
+  let list: DesignInfo[] = [];
+  try {
+    const data = raw ? (JSON.parse(raw) as Record<string, any>) : {};
+    list = Object.entries(data).map(([name, t]) => ({
+      name,
+      label: String(t.label || name),
+      mood: String(t.mood || ""),
+      primary: String((t.colors || {}).primary || "1D5FA8").replace("#", ""),
+      heading: String((t.fonts || {}).heading || ""),
+      body: String((t.fonts || {}).body || ""),
+    }));
+  } catch {
+    list = [];
+  }
+  if (!list.length) return new Response("Designs are not available right now.\n", { status: 502 });
+  return new Response(designsPage(HOST, REPO, list), {
+    headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300" },
+  });
+}
+
 async function page(): Promise<Response> {
   const [version, repoJson] = await Promise.all([
     cachedText(`https://raw.githubusercontent.com/${REPO}/${BRANCH}/skills/ppt-maker/VERSION`, 300),
@@ -80,6 +103,9 @@ export default {
       if (/^(curl|wget)\//.test(ua)) return fromGitHub("install.sh", FILES["/install.sh"].type);
       return page();
     }
+    if (path === "/designs") return designs();
+    const dm = path.match(/^\/designs\/([a-z0-9-]+)\.jpg$/);
+    if (dm) return fromGitHub(`skills/ppt-maker/assets/designs/${dm[1]}.jpg`, "image/jpeg");
     if (path === "/prompt") return new Response(PROMPT + "\n", { headers: { "content-type": "text/plain; charset=utf-8" } });
     const f = FILES[path];
     if (f) return fromGitHub(f.path, f.type);

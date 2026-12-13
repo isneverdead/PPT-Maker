@@ -26,7 +26,7 @@ Every command goes through one launcher in this skill's `scripts/` folder.
 - Windows: `powershell -ExecutionPolicy Bypass -File <SKILL_DIR>\scripts\ppt.ps1 <command>`
 
 The first run creates its own Python environment in `~/.ppt-maker/.venv`
-(about a minute). Commands: `update`, `doctor`, `extract`, `themes`,
+(about a minute). Commands: `update`, `doctor`, `extract`, `designs`, `gallery`, `themes`,
 `inspect-template`, `analyze-template`, `match-font`, `frame-test`, `build`,
 `preview`, `compare`, `export`. Add `--help` to any of them.
 
@@ -73,7 +73,15 @@ default for each item, so the user can answer "default" or only a few numbers.
 
 The look comes from one of three sources. Ask which, unless it is obvious:
 
-- **A theme preset** (or brand colours): show `<SKILL_DIR>/scripts/ppt themes`.
+- **A ready-made design** (the default, and what most people want): let the user pick one of
+  the eight designs by looking at them. Show the picture
+  `<SKILL_DIR>/assets/designs/gallery.jpg` (open it with your image/file tool, or attach it), or
+  give the link https://ppt.stepphanie.com/designs, and list the names with
+  `<SKILL_DIR>/scripts/ppt designs`. The user answers with a number or a name; a design can take
+  brand colours on top (`{"base": "modern", "colors": {"primary": "…"}}`). Every design is built
+  to look finished with any content: you do not place, size or colour anything yourself. If the
+  user does not choose, pick the one that fits the topic (thesis → `akademik`, board meeting →
+  `korporat`, product launch → `gelap`) and say which.
 - **Their own .pptx / .potx template**: run `<SKILL_DIR>/scripts/ppt inspect-template <file>`
   and build with `"template"`.
 - **An image of a slide design** (screenshot, photo, mock-up, PDF page), or a description of
@@ -108,6 +116,11 @@ the user wants them. Then:
 
 Fix every `ERROR` it prints. Treat every `WARN` (text too long, missing image,
 too many bullets) as something to fix in the spec, then build again.
+
+Pick the layout that matches the content, so the design can do its work: numbers → `stats`,
+a trend → `chart`, 3–6 parallel ideas → `cards`, steps → `process`, dates → `timeline`, two sides →
+`two-column` / `comparison`, rows of facts → `table`. Use `bullets` only for a short list. Keep
+card and step text to one or two sentences; put the rest in the notes.
 
 ### 5. Check it visually
 

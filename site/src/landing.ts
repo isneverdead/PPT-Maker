@@ -281,6 +281,7 @@ footer{padding:32px 0 0;overflow:hidden}
     <nav aria-label="Navigasi utama">
       <a href="#kemampuan">Kemampuan</a>
       <a href="#cara">Cara kerja</a>
+      <a href="${d.host}/designs">Desain</a>
       <a href="#instal">Instal</a>
       <a href="https://farizakbar.com" rel="author">Pembuat</a>
     </nav>
@@ -356,7 +357,7 @@ footer{padding:32px 0 0;overflow:hidden}
     <div class="list">
       <div class="row reveal"><span class="n">01</span><h3>Baca apa saja</h3><div class="desc"><p>Dokumen, spreadsheet, PowerPoint lama, gambar, rekaman video dan audio, video YouTube, halaman web.</p><p>Video dipotong per adegan dan ditranskrip; tabel dan angka diambil apa adanya.</p></div></div>
       <div class="row reveal"><span class="n">02</span><h3>Tanya dulu</h3><div class="desc"><p>Tujuan, audiens, durasi, bahasa, gaya. Alur cerita dikirim untuk disetujui sebelum satu slide pun dibuat.</p><p>Satu ide per slide. Angka yang tidak ada di bahan tidak akan dikarang.</p></div></div>
-      <div class="row reveal"><span class="n">03</span><h3>Tiru desain Anda</h3><div class="desc"><p>Pakai template .pptx, atau cukup screenshot contoh slide: header, footer, border, logo, dan font diukur lalu dipasang di slide master.</p><p>Hasilnya dibandingkan per piksel dengan gambar aslinya.</p><div class="tags"><span>Logo transparan</span><span>Latar foto</span><span>Pencocokan font</span><span>Slide master</span></div></div></div>
+      <div class="row reveal"><span class="n">03</span><h3>Desain siap pakai</h3><div class="desc"><p>Pilih satu dari <a href="${d.host}/designs" style="color:var(--blue)">delapan desain</a>, hasilnya langsung rapi apa pun isinya. Atau pakai template .pptx, atau cukup screenshot contoh slide: header, footer, border, logo, dan font diukur lalu dipasang di slide master.</p><p>Hasilnya dibandingkan per piksel dengan gambar aslinya.</p><div class="tags"><span>Logo transparan</span><span>Latar foto</span><span>Pencocokan font</span><span>Slide master</span></div></div></div>
       <div class="row reveal"><span class="n">04</span><h3>Periksa sendiri</h3><div class="desc"><p>Setiap deck dirender dan dilihat ulang sebelum diserahkan: teks yang meluap, kontras rendah, slide kosong.</p><p>17 layout: grafik, tabel, timeline, perbandingan, kutipan, dan lainnya.</p></div></div>
       <div class="row reveal"><span class="n">05</span><h3>Selalu terbaru</h3><div class="desc"><p>Skill mengecek versi baru sekali sehari dan memperbarui dirinya sendiri dari GitHub.</p><p>Satu instalasi untuk Claude Code, Codex, Antigravity, dan Gemini CLI.</p></div></div>
     </div>

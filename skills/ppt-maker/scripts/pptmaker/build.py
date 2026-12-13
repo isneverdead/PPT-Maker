@@ -241,8 +241,8 @@ class Builder:
             self.H = float(size.get("height_in", self.W * 9 / 16))
             self.prs = Presentation()
             self.prs.slide_width, self.prs.slide_height = Inches(self.W), Inches(self.H)
-            base_theme = spec.get("theme", "corporate-blue")
-            self.base_t = load_theme(base_theme) if isinstance(base_theme, (str, dict)) else load_theme("corporate-blue")
+            base_theme = spec.get("theme", "modern")
+            self.base_t = load_theme(base_theme) if isinstance(base_theme, (str, dict)) else load_theme("modern")
             fbase = self.frame["_base"]
             ref = self.frame.get("reference")
             fr.apply_to_master(self.prs, self.frame["variants"]["default"], self.W, self.H, fbase, ref,
@@ -252,7 +252,7 @@ class Builder:
             self.W, self.H = DEFAULT_W, DEFAULT_H
             self.prs = Presentation()
             self.prs.slide_width, self.prs.slide_height = Inches(self.W), Inches(self.H)
-            self.t = load_theme(spec.get("theme", "corporate-blue"))
+            self.t = load_theme(spec.get("theme", "modern"))
         self.c, self.f = self.t["colors"], self.t["fonts"]
         self._geometry("default")
 
@@ -1062,7 +1062,11 @@ def build(spec_path, out_path):
     except json.JSONDecodeError as e:
         raise SystemExit(f"ERROR spec.json is not valid JSON: {e}")
     rep = Report()
-    b = Builder(spec, spec_path.parent, rep)
+    if spec.get("template") or spec.get("frame"):
+        b = Builder(spec, spec_path.parent, rep)
+    else:
+        from .design import Design          # theme mode: the ready-made designs
+        b = Design(spec, spec_path.parent, rep)
     prs = b.build()
     meta = spec.get("meta") or {}
     cp = prs.core_properties

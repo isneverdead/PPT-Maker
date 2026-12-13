@@ -3,6 +3,22 @@
 Newest first. The skill shows the entries above the user's installed version after an update,
 so write each entry for the agent and the user: what changed and whether the workflow changed.
 
+## 1.2.0 — 2026-12-13
+
+- New: **eight ready-made designs** that look finished with any content: `modern`, `akademik`,
+  `korporat`, `minimal`, `editorial`, `gelap`, `alam`, `ceria`. Users pick one by looking at
+  `assets/designs/gallery.jpg` or https://ppt.stepphanie.com/designs and answering with a number.
+- New design engine for theme mode: text is measured with the real font before it is drawn,
+  titles always start at the same place, body text stays at 14 pt or more, short content is
+  enlarged and centred instead of leaving half the slide empty, boxes in a row share one height,
+  labels such as "Jenis: …" in bullets are bolded, process steps no longer use clipped chevrons,
+  tables size their columns to the content.
+- New commands: `ppt designs` (numbered list) and `ppt gallery -o DIR` (preview images).
+- Workflow change: in the interview, show the gallery and let the user choose a design; pick the
+  layout that matches the content (stats, chart, cards, process, timeline, table).
+- Old theme names (`corporate-blue`, `academic`, …) still work and map to the closest new design.
+  Template mode and image-template (frame) mode are unchanged.
+
 ## 1.1.0 — 2026-12-13
 
 - New: copy a slide design from **a single image** (screenshot, mock-up, photo of a slide).
