@@ -15,20 +15,20 @@ from .render import preview
 from .themes import all_themes
 
 SAMPLE = [
-    {"layout": "title", "kicker": "Laporan Tahunan 2026", "title": "Program Literasi Digital untuk 120 Desa",
-     "subtitle": "Hasil, pelajaran, dan rencana tahun depan", "author": "Tim Program", "date": "Desember 2026"},
-    {"layout": "stats", "title": "Tiga angka yang paling penting",
-     "stats": [{"value": "120", "label": "Desa ikut program di 6 kabupaten"},
-               {"value": "8.400", "label": "Warga lulus pelatihan dasar"},
-               {"value": "+41%", "label": "Kenaikan transaksi UMKM digital"}]},
-    {"layout": "chart", "title": "Peserta naik setiap kuartal",
+    {"layout": "title", "kicker": "Rencana Bisnis 2027", "title": "Kedai Kopi Senja Siap Buka Tiga Cabang Baru",
+     "subtitle": "Kinerja tahun ini dan langkah ekspansi berikutnya", "author": "Tim Manajemen", "date": "Januari 2027"},
+    {"layout": "stats", "title": "Satu tahun dalam tiga angka",
+     "stats": [{"value": "48 rb", "label": "Gelas terjual sepanjang tahun"},
+               {"value": "4,8", "label": "Rating rata-rata dari pelanggan"},
+               {"value": "+63%", "label": "Kenaikan pesanan lewat aplikasi"}]},
+    {"layout": "chart", "title": "Penjualan naik setiap kuartal",
      "chart": {"type": "column", "categories": ["Q1", "Q2", "Q3", "Q4"],
-               "series": [{"name": "Peserta", "values": [1200, 1850, 2400, 2950]}]},
-     "bullets": ["Q4 tertinggi sepanjang program", "Relawan lokal jadi kunci", "Biaya per peserta turun 18%"]},
-    {"layout": "cards", "title": "Yang membuat program berhasil",
-     "items": [{"title": "Relawan desa", "text": "Pelatih dari warga sendiri, dipercaya dan selalu ada."},
-               {"title": "Materi praktis", "text": "Langsung dipakai: jualan online, bayar digital, cek hoaks."},
-               {"title": "Pendampingan", "text": "Grup tanya jawab aktif tiga bulan setelah pelatihan."}]},
+               "series": [{"name": "Gelas", "values": [9200, 11400, 12800, 14600]}]},
+     "bullets": ["Q4 tertinggi sejak kedai dibuka", "Menu musiman jadi pendorong", "Biaya bahan baku turun 9%"]},
+    {"layout": "cards", "title": "Tiga alasan pelanggan kembali",
+     "items": [{"title": "Rasa konsisten", "text": "Resep dan takaran yang sama di setiap gelas, setiap hari."},
+               {"title": "Pelayanan cepat", "text": "Rata-rata pesanan siap dalam empat menit."},
+               {"title": "Tempat nyaman", "text": "Ruang kerja tenang dengan colokan di setiap meja."}]},
 ]
 
 
