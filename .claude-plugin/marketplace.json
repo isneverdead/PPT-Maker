@@ -1,0 +1,11 @@
+{
+  "name": "ppt-maker",
+  "owner": {"name": "isneverdead"},
+  "plugins": [
+    {
+      "name": "ppt-maker",
+      "source": "./",
+      "description": "Any input (images, documents, video, links) to a designed PowerPoint deck."
+    }
+  ]
+}

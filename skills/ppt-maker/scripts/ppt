@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# ppt-maker launcher (macOS / Linux). Creates ~/.ppt-maker/.venv on first run,
+# reinstalls dependencies when requirements.txt changes, then runs ppt.py.
+set -euo pipefail
+
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+HOME_DIR="${PPT_MAKER_HOME:-$HOME/.ppt-maker}"
+VENV="$HOME_DIR/.venv"
+PY="$VENV/bin/python"
+REQ="$DIR/requirements.txt"
+STAMP="$VENV/.requirements.sha"
+
+find_python() {
+  for c in python3.13 python3.12 python3.11 python3.10 python3 python; do
+    if command -v "$c" >/dev/null 2>&1 && "$c" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)' 2>/dev/null; then
+      command -v "$c"; return 0
+    fi
+  done
+  return 1
+}
+
+hash_req() {
+  if command -v shasum >/dev/null 2>&1; then shasum "$REQ" | cut -d' ' -f1; else sha1sum "$REQ" | cut -d' ' -f1; fi
+}
+
+if [ ! -x "$PY" ]; then
+  BASE_PY="$(find_python)" || { echo "ERROR: Python 3.9+ is required. Install it (https://www.python.org/downloads/) and retry." >&2; exit 1; }
+  echo "ppt-maker: first run, creating Python environment in $VENV ..." >&2
+  mkdir -p "$HOME_DIR"
+  "$BASE_PY" -m venv "$VENV"
+fi
+
+if [ ! -f "$STAMP" ] || [ "$(cat "$STAMP")" != "$(hash_req)" ]; then
+  echo "ppt-maker: installing dependencies ..." >&2
+  "$PY" -m pip install --quiet --disable-pip-version-check --upgrade pip >&2 || true
+  "$PY" -m pip install --quiet --disable-pip-version-check -r "$REQ" >&2
+  hash_req > "$STAMP"
+fi
+
+exec "$PY" "$DIR/ppt.py" "$@"

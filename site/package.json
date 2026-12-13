@@ -1,0 +1,14 @@
+{
+  "name": "ppt-maker-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "cf dev",
+    "deploy": "cf deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.3",
+    "cf": "^1.0.0",
+    "vite": "^8.4.2"
+  }
+}

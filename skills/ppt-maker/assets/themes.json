@@ -1,0 +1,72 @@
+{
+  "corporate-blue": {
+    "mood": "Clean, trustworthy, business reports and proposals",
+    "colors": {"bg": "FFFFFF", "surface": "F1F5F9", "text": "0F172A", "muted": "64748B",
+               "primary": "1D4ED8", "accent": "0EA5E9", "accent2": "F59E0B",
+               "hero_bg": "1E3A8A", "hero_text": "FFFFFF"},
+    "fonts": {"heading": "Calibri", "body": "Calibri"}
+  },
+  "midnight": {
+    "mood": "Dark, modern, tech talks and product launches",
+    "colors": {"bg": "0B1020", "surface": "161D33", "text": "E5E7EB", "muted": "94A3B8",
+               "primary": "818CF8", "accent": "22D3EE", "accent2": "F472B6",
+               "hero_bg": "05070F", "hero_text": "FFFFFF"},
+    "fonts": {"heading": "Segoe UI Semibold", "body": "Segoe UI"}
+  },
+  "minimal-mono": {
+    "mood": "Minimal black and white, design and architecture",
+    "colors": {"bg": "FFFFFF", "surface": "F4F4F5", "text": "18181B", "muted": "71717A",
+               "primary": "18181B", "accent": "52525B", "accent2": "A1A1AA",
+               "hero_bg": "18181B", "hero_text": "FAFAFA"},
+    "fonts": {"heading": "Arial", "body": "Arial"}
+  },
+  "warm-sunset": {
+    "mood": "Warm and friendly, marketing, community, food",
+    "colors": {"bg": "FFFBF5", "surface": "FDEBDD", "text": "3B1F12", "muted": "8A6A5A",
+               "primary": "EA580C", "accent": "DC2626", "accent2": "CA8A04",
+               "hero_bg": "C2410C", "hero_text": "FFFFFF"},
+    "fonts": {"heading": "Georgia", "body": "Verdana"}
+  },
+  "forest": {
+    "mood": "Natural, calm, sustainability, health, agriculture",
+    "colors": {"bg": "F7FAF5", "surface": "E3EEDD", "text": "14281D", "muted": "5B7363",
+               "primary": "2F6B3F", "accent": "84A98C", "accent2": "C9A227",
+               "hero_bg": "1F4A2C", "hero_text": "FFFFFF"},
+    "fonts": {"heading": "Georgia", "body": "Calibri"}
+  },
+  "pastel-soft": {
+    "mood": "Soft and playful, education, kids, lifestyle",
+    "colors": {"bg": "FFFDFB", "surface": "F3EEFF", "text": "2E2A47", "muted": "7A7591",
+               "primary": "8B5CF6", "accent": "F472B6", "accent2": "34D399",
+               "hero_bg": "A78BFA", "hero_text": "FFFFFF"},
+    "fonts": {"heading": "Trebuchet MS", "body": "Trebuchet MS"}
+  },
+  "bold-startup": {
+    "mood": "High energy, pitch decks, startups",
+    "colors": {"bg": "FFFFFF", "surface": "FFF4E6", "text": "111111", "muted": "666666",
+               "primary": "FF4D2E", "accent": "111111", "accent2": "FFC233",
+               "hero_bg": "111111", "hero_text": "FFFFFF"},
+    "fonts": {"heading": "Arial Black", "body": "Arial"}
+  },
+  "academic": {
+    "mood": "Serious and readable, thesis, research, lectures",
+    "colors": {"bg": "FFFFFF", "surface": "F3F4F6", "text": "1F2937", "muted": "6B7280",
+               "primary": "7F1D1D", "accent": "1E3A8A", "accent2": "B45309",
+               "hero_bg": "7F1D1D", "hero_text": "FFFFFF"},
+    "fonts": {"heading": "Cambria", "body": "Calibri"}
+  },
+  "elegant-gold": {
+    "mood": "Premium and elegant, luxury, events, finance",
+    "colors": {"bg": "111111", "surface": "1C1C1C", "text": "F5F0E6", "muted": "A39E93",
+               "primary": "D4AF37", "accent": "E8D8A8", "accent2": "8C7A4B",
+               "hero_bg": "000000", "hero_text": "D4AF37"},
+    "fonts": {"heading": "Georgia", "body": "Calibri"}
+  },
+  "tech-neon": {
+    "mood": "Futuristic, AI, gaming, developer topics",
+    "colors": {"bg": "0A0A0F", "surface": "15151F", "text": "EDEDED", "muted": "8B8B9A",
+               "primary": "39FF88", "accent": "00E5FF", "accent2": "FF3DCB",
+               "hero_bg": "000000", "hero_text": "39FF88"},
+    "fonts": {"heading": "Consolas", "body": "Segoe UI"}
+  }
+}
